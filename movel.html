@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<title>Troca de cor por horário com data e hora</title>
+
+
+
+<head>
+<style>
+   body {
+     transition: background-color 1s;
+     font-family: Arial, sans-serif;
+     color: rgb(7, 7, 7);
+     text-align: center;
+     padding-top: 70px;
+   }
+   button {
+      padding: 20px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+   }
+   @media(max-width: 768px){
+    body{ font: 35px; padding-top: 50px;}
+    button{ font-size: 14px; padding: 16px;}
+   }
+
+</style>
+
+</head>
+<body> 
+<h1 id="titulo">Bem-Vindo(a)!</h1>
+<p>Clique no botão para mudar a cor da página de acordo com o horário atual.</p>
+<p id="data"></p>
+<p id="hora"></p>
+<button onclick="trocar()">Mudar Cor</button>
+
+
+<script>
+
+
+    function trocar(){
+     const hora = new Date().getHours();
+     const agora = agora.getHours();
+     const minutos = agora.getMinutes().toString().padStart(2,"0");
+     const opcoes = { weekday: 'long', year:'numeric', mouth:'long', day:'numeric'};
+     const dataFormatada = agora.toLocaleDateString(pt-BR, opcoes);
+
+     let cor;
+     let mensagem;
+
+     if (hora >= 6 && hora < 12) {
+       cor ="#FFD700"; // dourado manhã.
+       mensagem ="Bom dia! 🌞";
+     } else if (hora >= 12 && hora <18) {
+       cor = "#FF8C00"; // laranja tarde
+       mensagem = "Boa tarde! ⛅";
+     } else if (hora >= 18 && hora <23){
+       cor = "#1E90FF"; // azul crepúsculo+.
+       mensagem = "Boa noite! 🌛 ";
+     } else {
+        cor = "#2F4F4F"; // cinza escuro madrugada
+        mensagem = "Hora de descansar! 😴";}
+    
+    
+     document.body.style.backgroundColor = cor;
+     document.getElementById("titulo").innerHTML = mensagem;
+     document.getElementById("hora").innerHTML = 'Agora são:${hora}:${minutos}';
+     document.getElementById("hora").innerHTML = dataFormatada;
+ 
+  };
+</script>
+
+  
+
+
+</body>
+</html>
